@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Gusto Es — Control de Taller</title>
+  <style>
+    :root{--bg:#f7f7f9;--card:#ffffff;--accent:#8b5cf6;--muted:#6b7280}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; color:#111}
+    header{background:linear-gradient(90deg,#111827 0%, #1f2937 100%); color:white; padding:28px 20px; display:flex; gap:18px; align-items:center}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:72px;height:72px;background:linear-gradient(135deg,#fde68a,#fb923c);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,23,42,0.35)}
+    .logo svg{width:48px;height:48px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:#cbd5e1}
+    .container{max-width:1100px;margin:22px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="number"], select, textarea, input[type="date"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e7eb;font-size:14px}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    button{background:var(--accent);color:white;border:0;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th, td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}
+    th{background:#fbfbfc;color:#374151;position:sticky;top:0}
+    .actions{display:flex;gap:8px}
+    .muted{color:var(--muted)}
+    .top-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .img-row{display:flex;gap:12px;align-items:center}
+    .img-sample{width:72px;height:72px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eee}
+    footer{max-width:1100px;margin:18px auto;color:#6b7280;font-size:13px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr;}.logo{width:56px;height:56px}.img-sample{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden>
+        <!-- simple sombrero + horse monogram -->
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(4,6)">
+            <ellipse cx="28" cy="36" rx="26" ry="6" fill="#fff" opacity="0.12" />
+            <path d="M10 22c4-6 24-8 30-2s6 18-10 18c-10 0-18-6-20-16z" fill="#fff" opacity="0.85"/>
+            <path d="M8 32c6-2 36-2 44 0" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>Mi Gusto Es</h1>
+        <p class="lead">Control profesional de taller y presupuestos — Joyería</p>
+      </div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <div class="img-row">
+        <div class="img-sample" title="Sombrero (decorativo)">
+          <!-- sombrero SVG icon -->
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 38c4-8 28-12 60-2-6 8-26 10-60 2z" fill="#f59e0b"/>
+            <path d="M14 28c6-6 28-8 38 0 0 0-14 6-38 0z" fill="#b45309"/>
+          </svg>
+        </div>
+        <div class="img-sample" title="Caballo (decorativo)">
+          <!-- caballo SVG icon -->
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 40c6-8 18-14 30-12 0 0-2-8 6-12-4 8 2 16 2 16s-6 6-6 10c0 6 8 10 8 10s-26 6-40-12z" fill="#374151" opacity="0.9"/>
+            <circle cx="30" cy="30" r="1.5" fill="#fff"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <div class="top-actions">
+          <strong>Nuevo registro de trabajo</strong>
+          <div class="muted">Guarda localmente en tu navegador — exporta CSV</div>
+        </div>
+
+        <form id="workForm">
+          <div class="row">
+            <div class="col">
+              <label>Cliente</label>
+              <input type="text" id="cliente" placeholder="Nombre del cliente" required />
+            </div>
+            <div class="col">
+              <label>Tipo de trabajo</label>
+              <select id="tipo">
+                <option>Reparación</option>
+                <option>Fabricación</option>
+                <option>Presupuesto</option>
+                <option>Ajuste</option>
+                <option>Otros</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label>Metal</label>
+              <input type="text" id="metal" placeholder="Oro 14K / Plata 925 / Acero" />
+            </div>
+            <div class="col">
+              <label>Peso (gr)</label>
+              <input type="number" id="peso" step="0.01" placeholder="Ej. 3.25" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label>Piedras / Insumos</label>
+            <input type="text" id="piedras" placeholder="Diamante 0.05ct, zirconias..." />
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label>Mano de obra</label>
+              <input type="text" id="mano" placeholder="Descripción corta" />
+            </div>
+            <div class="col">
+              <label>Tiempo estimado</label>
+              <input type="text" id="tiempo" placeholder="Ej. 3 días" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label>Costo total</label>
+              <input type="number" id="costo" step="0.01" placeholder="0.00" />
+            </div>
+            <div class="col">
+              <label>Anticipo</label>
+              <input type="number" id="anticipo" step="0.01" placeholder="0.00" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button type="submit">Agregar registro</button>
+            <button type="button" id="clearBtn" style="background:#ef4444">Limpiar formulario</button>
+          </div>
+        </form>
+
+        <hr style="margin:14px 0" />
+        <div class="muted">Consejo: toma foto de la pieza y añade en las notas</div>
+      </section>
+
+      <aside class="card">
+        <strong>Acciones rápidas</strong>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+          <button id="exportCsv">Exportar tabla a CSV</button>
+          <button id="loadSample" style="background:#10b981">Cargar ejemplo</button>
+          <button id="clearStorage" style="background:#ef4444">Borrar todos registros</button>
+        </div>
+
+        <hr style="margin:12px 0" />
+        <div>
+          <strong>Imágenes de referencia</strong>
+          <p class="muted" style="margin-bottom:8px">Sombreros y caballos (decorativos) — usa estas imágenes para la identidad visual.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="width:100%;height:120px;overflow:hidden;border-radius:8px;border:1px solid #eee">
+              <!-- Placeholder decorative image area; replace with your photos if desired -->
+              <img id="imgRef1" src="" alt="Sombrero" style="width:100%;height:100%;object-fit:cover" />
+            </div>
+            <div style="width:100%;height:120px;overflow:hidden;border-radius:8px;border:1px solid #eee">
+              <img id="imgRef2" src="" alt="Caballo" style="width:100%;height:100%;object-fit:cover" />
+            </div>
+          </div>
+          <p class="muted" style="margin-top:8px;font-size:13px">Puedes reemplazar estas imágenes arrastrando una foto a la tabla o enlazando una URL en el código.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:18px;overflow:auto">
+      <div class="top-actions">
+        <strong>Tabla de trabajos</strong>
+        <div class="actions">
+          <input id="filter" placeholder="Buscar cliente o tipo" style="padding:8px;border-radius:8px;border:1px solid #e6e7eb" />
+        </div>
+      </div>
+
+      <table id="jobsTable">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Tipo de trabajo</th>
+            <th>Metal</th>
+            <th>Peso (g)</th>
+            <th>Piedras</th>
+            <th>Mano de obra</th>
+            <th>Tiempo</th>
+            <th>Costo</th>
+            <th>Anticipo</th>
+            <th>Saldo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    © <strong>Mi Gusto Es</strong> — Control
